@@ -125,6 +125,18 @@ function cargarProyectosJorge() {
       'Activo',
       4,
       '[82,84,83,86,88,89,91,90,92,94,93,95,94,92,94,96,95,97,96,98,97,98,99,98]'
+    ],
+    [
+      'JR-005',
+      'Seguimiento Atix',
+      'seguimiento-atix',
+      'Herramientas Comerciales',
+      'Dashboard de seguimiento de Atix',
+      'Dashboard, Atix',
+      'https://jromerodigital.github.io/Seguimiento-Atix/',
+      'Activo',
+      5,
+      '[82,84,83,86,88,89,91,90,92,94,93,95,94,92,94,96,95,97,96,98,97,98,99,98]'
     ]
   ];
 

@@ -53,6 +53,18 @@ export const FALLBACK_PROJECTS: Project[] = [
     Orden: 4,
     Metricas: [82, 84, 83, 86, 88, 89, 91, 90, 92, 94, 93, 95, 94, 92, 94, 96, 95, 97, 96, 98, 97, 98, 99, 98],
   },
+  {
+    ID: 'JR-005',
+    Nombre: 'Seguimiento Atix',
+    Slug: 'seguimiento-atix',
+    Categoria: 'Herramientas Comerciales',
+    Descripcion: 'Dashboard de seguimiento de Atix.',
+    Stack: ['Dashboard', 'Atix'],
+    URL_Railway: 'https://jromerodigital.github.io/Seguimiento-Atix/',
+    Estado: 'Activo',
+    Orden: 5,
+    Metricas: [82, 84, 83, 86, 88, 89, 91, 90, 92, 94, 93, 95, 94, 92, 94, 96, 95, 97, 96, 98, 97, 98, 99, 98],
+  },
 ];
 
 export function generateDeterministicMetrics(seedText: string, count = 24): number[] {
