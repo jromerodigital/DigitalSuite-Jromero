@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/controlbar.tsx","./src/components/footer.tsx","./src/components/header.tsx","./src/components/projectcard.tsx","./src/components/sparkline24h.tsx","./src/data/fallbackprojects.ts","./src/hooks/useprojectssync.ts","./src/hooks/usetheme.ts","./src/types/project.ts"],"version":"5.9.3"}
