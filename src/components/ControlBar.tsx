@@ -190,9 +190,13 @@ export const ControlBar: React.FC<ControlBarProps> = ({
         </button>
       </div>
 
-      {/* Pestañas de Categorías Tipo Chip con Degradado Activo */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar por categoría">
+      {/* Pestañas de Categorías Tipo Chip con Degradado Activo (deslizables en móvil) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
+        <div
+          className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap"
+          role="tablist"
+          aria-label="Filtrar por categoría"
+        >
           {categories.map((category) => {
             const isSelected = selectedCategory === category;
             const count =
@@ -207,7 +211,7 @@ export const ControlBar: React.FC<ControlBarProps> = ({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => onSelectCategory(category)}
-                className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                className={`flex-shrink-0 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                   isSelected
                     ? 'bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white shadow-sm shadow-[#2563EB]/25'
                     : 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#A5B4FC] border border-[#E2E8F0] dark:border-[#1F2937] hover:border-[#2563EB]/50 dark:hover:border-[#7C3AED]/50'
@@ -228,7 +232,7 @@ export const ControlBar: React.FC<ControlBarProps> = ({
           })}
         </div>
 
-        <p className="text-xs font-medium text-slate-500 dark:text-[#93C5FD]/75">
+        <p className="hidden sm:block text-xs font-medium text-slate-500 dark:text-[#93C5FD]/75 flex-shrink-0">
           Mostrando <span className="font-mono font-semibold text-[#0F172A] dark:text-[#F9FAFB]">{filteredCount}</span> de{' '}
           <span className="font-mono font-semibold text-[#0F172A] dark:text-[#F9FAFB]">{projects.length}</span> proyectos
         </p>

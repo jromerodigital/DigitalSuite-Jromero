@@ -12,9 +12,6 @@ export const App: React.FC = () => {
   const {
     projects,
     syncStatus,
-    lastSyncedAt,
-    sourceMode,
-    hasLiveEndpoint,
     errorMessage,
     syncNow,
   } = useProjectsSync();
@@ -91,10 +88,6 @@ export const App: React.FC = () => {
       <Header
         theme={theme}
         onToggleTheme={toggleTheme}
-        syncStatus={syncStatus}
-        lastSyncedAt={lastSyncedAt}
-        sourceMode={sourceMode}
-        hasLiveEndpoint={hasLiveEndpoint}
       />
 
       <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8">
@@ -116,11 +109,11 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* Cuadrícula de Proyectos */}
+        {/* Cuadrícula de Proyectos: 2 columnas en móvil/tablet, 3 en escritorio */}
         {filteredProjects.length > 0 ? (
           <section
             aria-label="Directorio de aplicaciones desplegadas"
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"
+            className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5"
           >
             {filteredProjects.map((project) => (
               <ProjectCard

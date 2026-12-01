@@ -93,28 +93,28 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       />
 
       {/* Superficie Principal de la Tarjeta */}
-      <article className="relative h-full rounded-[15px] bg-[#FFFFFF] dark:bg-[#111827] p-5 sm:p-6 flex flex-col justify-between transition-colors duration-300">
+      <article className="relative h-full rounded-[15px] bg-[#FFFFFF] dark:bg-[#111827] p-3.5 sm:p-6 flex flex-col justify-between transition-colors duration-300">
         <div>
           {/* Fila Superior: Chip de Categoría + Estado + Sparkline 24h */}
-          <div className="flex items-start justify-between gap-3 mb-4">
-            <div className="flex flex-wrap items-center gap-2">
-              {/* Chip de Categoría con Degradado Sutil */}
-              <span className="inline-flex items-center rounded-md px-2.5 py-1 text-[11px] font-semibold tracking-wide bg-gradient-to-r from-[#2563EB]/12 to-[#7C3AED]/14 dark:from-[#2563EB]/20 dark:to-[#7C3AED]/25 text-[#1E40AF] dark:text-[#93C5FD] border border-[#2563EB]/20 dark:border-[#7C3AED]/30">
+          <div className="flex items-start justify-between gap-2 mb-3 sm:mb-4">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              {/* Chip de Categoría con tinte sutil que mantiene contraste en hover */}
+              <span className="inline-flex items-center rounded-md px-2 sm:px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold tracking-wide bg-[#2563EB]/8 group-hover:bg-[#2563EB]/14 dark:bg-[#2563EB]/15 dark:group-hover:bg-[#7C3AED]/25 text-[#1E40AF] dark:text-[#93C5FD] border border-[#2563EB]/20 dark:border-[#7C3AED]/30 transition-colors duration-200">
                 {project.Categoria}
               </span>
 
               {/* Indicador de Estado Vibrante */}
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold border ${statusConfig.badgeBg} ${statusConfig.badgeBorder} ${statusConfig.badgeText}`}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] sm:text-[11px] font-semibold border ${statusConfig.badgeBg} ${statusConfig.badgeBorder} ${statusConfig.badgeText}`}
               >
-                <span className="relative flex h-2 w-2">
+                <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
                   {statusConfig.pulse && (
                     <span
                       className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${statusConfig.dotColor}`}
                     />
                   )}
                   <span
-                    className={`relative inline-flex rounded-full h-2 w-2 ${
+                    className={`relative inline-flex rounded-full h-1.5 w-1.5 sm:h-2 sm:w-2 ${
                       project.Estado === 'Activo' ? 'animate-pulse' : ''
                     } ${statusConfig.dotColor}`}
                   />
@@ -123,31 +123,33 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
               </span>
             </div>
 
-            {/* Gráfico de Actividad 24h en Esquina */}
-            <Sparkline24h metrics={project.Metricas} status={project.Estado} />
+            {/* Gráfico de Actividad 24h en Esquina (oculto en móviles estrechos para mantener 2 columnas limpias) */}
+            <div className="hidden sm:block">
+              <Sparkline24h metrics={project.Metricas} status={project.Estado} />
+            </div>
           </div>
 
           {/* Nombre del Proyecto + Icono de Lanzamiento */}
-          <div className="flex items-start justify-between gap-3">
-            <h2 className="text-lg font-bold tracking-tight text-[#0F172A] dark:text-[#F9FAFB] group-hover:text-[#2563EB] dark:group-hover:text-[#93C5FD] transition-colors duration-200">
+          <div className="flex items-start justify-between gap-2">
+            <h2 className="text-sm sm:text-lg font-bold tracking-tight leading-snug text-[#0F172A] dark:text-[#F9FAFB] group-hover:text-[#2563EB] dark:group-hover:text-[#93C5FD] transition-colors duration-200">
               {project.Nombre}
             </h2>
-            <span className="mt-0.5 flex-shrink-0 inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#F4F6FA] dark:bg-[#090D1A] border border-[#E2E8F0] dark:border-[#1F2937] text-slate-500 dark:text-[#A5B4FC] group-hover:bg-gradient-to-br group-hover:from-[#2563EB] group-hover:to-[#7C3AED] group-hover:text-white group-hover:border-transparent transition-all duration-300">
-              <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+            <span className="mt-0.5 flex-shrink-0 inline-flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-lg bg-[#F4F6FA] dark:bg-[#090D1A] border border-[#E2E8F0] dark:border-[#1F2937] text-slate-500 dark:text-[#A5B4FC] group-hover:bg-gradient-to-br group-hover:from-[#2563EB] group-hover:to-[#7C3AED] group-hover:text-white group-hover:border-transparent transition-all duration-300">
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
             </span>
           </div>
 
-          {/* Descripción Ejecutiva */}
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300/90 line-clamp-3">
+          {/* Descripción Ejecutiva (2 líneas en móvil, 3 en escritorio para lectura ágil) */}
+          <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300/90 line-clamp-2 sm:line-clamp-3">
             {project.Descripcion}
           </p>
 
           {/* Etiquetas de Stack Tecnológico */}
-          <div className="mt-4 flex flex-wrap items-center gap-1.5">
-            {project.Stack.map((tech) => (
+          <div className="mt-3 sm:mt-4 flex flex-wrap items-center gap-1 sm:gap-1.5">
+            {project.Stack.slice(0, 3).map((tech) => (
               <span
                 key={tech}
-                className="inline-flex items-center rounded-md bg-[#F4F6FA] dark:bg-[#090D1A]/80 border border-[#E2E8F0] dark:border-[#1F2937] px-2 py-0.5 font-mono text-[11px] font-medium text-[#0F172A]/80 dark:text-[#A5B4FC]"
+                className="inline-flex items-center rounded-md bg-[#F4F6FA] dark:bg-[#090D1A]/80 border border-[#E2E8F0] dark:border-[#1F2937] px-1.5 sm:px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-medium text-[#0F172A]/80 dark:text-[#A5B4FC]"
               >
                 {tech}
               </span>
@@ -156,10 +158,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         </div>
 
         {/* Barra Inferior de Acción Ejecutiva + Botón Copiar (sin exponer URL) */}
-        <div className="mt-6 pt-3.5 border-t border-[#E2E8F0] dark:border-[#1F2937] flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E40AF] dark:text-[#93C5FD] group-hover:text-[#2563EB] dark:group-hover:text-white transition-colors duration-200">
-            <span>Abrir aplicación</span>
-            <ArrowUpRight className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+        <div className="mt-4 sm:mt-6 pt-3 sm:pt-3.5 border-t border-[#E2E8F0] dark:border-[#1F2937] flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-[#1E40AF] dark:text-[#93C5FD] group-hover:text-[#2563EB] dark:group-hover:text-white transition-colors duration-200">
+            <span>Abrir</span>
+            <span className="hidden sm:inline">aplicación</span>
+            <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
           </span>
 
           {/* Botón Flotante Interno Copiar con Confirmación Flash */}
@@ -167,7 +170,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             type="button"
             onClick={handleCopyLink}
             title="Copiar enlace del proyecto"
-            className={`relative z-10 flex-shrink-0 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition-all duration-200 cursor-pointer ${
+            className={`relative z-10 flex-shrink-0 inline-flex items-center gap-1 sm:gap-1.5 rounded-lg px-2 sm:px-2.5 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold border transition-all duration-200 cursor-pointer ${
               copied
                 ? 'bg-[#10B981]/15 border-[#10B981]/40 text-[#059669] dark:text-[#10B981] scale-[1.03]'
                 : 'bg-[#FFFFFF] dark:bg-[#090D1A] border-[#E2E8F0] dark:border-[#1F2937] text-[#0F172A] dark:text-[#A5B4FC] hover:border-[#2563EB] dark:hover:border-[#7C3AED] hover:text-[#2563EB] dark:hover:text-white'
@@ -175,13 +178,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           >
             {copied ? (
               <>
-                <Check className="w-3.5 h-3.5" />
+                <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 <span>Copiado</span>
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5" />
-                <span>Copiar enlace</span>
+                <Copy className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <span className="hidden sm:inline">Copiar enlace</span>
+                <span className="sm:hidden">Copiar</span>
               </>
             )}
           </button>
